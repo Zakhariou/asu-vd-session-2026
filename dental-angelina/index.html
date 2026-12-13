@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8fbf8">
+<meta name="description" content="Персональный календарь экзаменационной сессии Ангелины — стоматологический факультет ВГМУ, группа 8.">
+<title>Ангелина · моя сессия 2027</title>
+<style>
+:root{--bg:#f8faf8;--paper:#fff;--ink:#283630;--muted:#87948d;--line:#e8eee9;--mint:#dff1e8;--mint-strong:#8ebca6;--green:#527c68;--pink:#f8e9ed;--rose:#c58c9b;--cream:#f7f4ed;--shadow:0 16px 45px rgba(49,83,64,.07);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 7% 0%,#edf6f0 0,transparent 34%),radial-gradient(ellipse at 95% 16%,#fbf0f2 0,transparent 28%),var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;color:inherit}button:focus-visible{outline:3px solid #9dc8b1;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:28px 26px 52px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:11px;color:#66786d;font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:750}.brand-icon{height:39px;width:39px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:20px}.tag{border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:#ffffffb8;color:#738078;font-size:12px}
+.hero{padding:48px 0 30px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:end}.eyebrow{color:var(--green);font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.02;letter-spacing:-.055em;margin:12px 0 13px;font-weight:720}.hero h1 span{color:var(--rose)}.hero p{color:var(--muted);margin:0;font-size:15px}.hero-note{justify-self:end;max-width:290px;padding:17px 19px;border-radius:18px;background:#fff9;border:1px solid #f0e9e9;color:#7e7778;font-size:13px}.hero-note b{display:block;color:#a87987;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:0 0 22px}.stat{background:#ffffffc9;border:1px solid var(--line);border-radius:18px;padding:17px 19px;box-shadow:0 6px 20px #314f3c08}.stat-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.stat-value{font-size:25px;letter-spacing:-.04em;font-weight:750;margin-top:3px}.stat-sub{font-size:11px;color:#9aa59e;margin-top:1px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.calendar-panel{padding:24px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.panel-head h2{font-size:19px;letter-spacing:-.03em;margin:0}.month-controls{display:flex;align-items:center;gap:8px}.month-name{font-size:13px;font-weight:700;min-width:120px;text-align:center}.icon-btn{width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:11px;cursor:pointer;color:#6d8275}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekdays{margin-bottom:8px}.weekdays div{text-align:center;color:#a0aaa3;font-size:10px;font-weight:750;text-transform:uppercase;padding:5px 0}.day{position:relative;min-height:69px;border:1px solid transparent;border-radius:14px;background:#fafcfb;padding:8px 6px;text-align:left;cursor:pointer;transition:.18s ease}.day:hover{border-color:#cfe4d7;background:#f4faf6;transform:translateY(-1px)}.day.muted{opacity:.34}.day .num{font-size:12px;color:#77857c}.day.exam{background:#edf7f1;border-color:#d8ebe0}.day.exam .num{color:#3f7058;font-weight:800}.day.selected{background:#dcefe4;border-color:#a9d0b8;box-shadow:inset 0 0 0 1px #b8d9c4}.day.done{background:#f2f7f3}.dot{display:block;width:6px;height:6px;border-radius:50%;background:#79ad91;margin:7px 0 0 2px}.day.done .dot{background:#c2cfc6}.day-label{display:block;font-size:9px;line-height:1.2;color:#648270;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.day.today .num:after{content:"";display:inline-block;width:5px;height:5px;background:#d18e9d;border-radius:50%;margin:0 0 1px 4px}
+.legend{display:flex;gap:17px;flex-wrap:wrap;margin-top:17px;color:#929e96;font-size:11px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;background:#79ad91}.legend .rose-dot{background:#d18e9d}
+.side{display:grid;gap:17px}.next-card{padding:22px;background:linear-gradient(145deg,#eff7f1,#fff 78%);border-color:#e1eee5}.small-cap{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7d9a87;font-weight:800}.next-card h3{font-size:20px;line-height:1.2;margin:9px 0 5px;letter-spacing:-.03em}.next-meta{font-size:12px;color:#839087}.countdown{display:flex;gap:8px;margin:19px 0 16px}.timebox{flex:1;background:#ffffffc9;border:1px solid #e3eee6;border-radius:13px;padding:10px 6px;text-align:center}.timebox b{display:block;font-size:23px;letter-spacing:-.04em}.timebox span{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#93a096}.done-btn{border:0;background:#638d74;color:white;border-radius:12px;padding:11px 14px;width:100%;font-size:12px;font-weight:750;cursor:pointer;transition:.2s}.done-btn:hover{background:#4f795f}.done-btn.is-done{background:#e8f1eb;color:#63816c}
+.list-panel{padding:21px}.list-panel .panel-head{margin-bottom:13px}.progress-track{height:6px;border-radius:99px;background:#edf2ee;overflow:hidden;margin:12px 0 6px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#9bc8ad,#d5a5b1);border-radius:99px;transition:width .25s}.progress-caption{display:flex;justify-content:space-between;color:#9aa49d;font-size:10px;margin-bottom:13px}.exam-list{display:grid;gap:8px}.exam-row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:10px;border:1px solid #edf1ed;border-radius:14px;cursor:pointer;transition:.16s}.exam-row:hover{background:#f8fbf8;border-color:#dce9df}.exam-row.active{background:#f1f8f3;border-color:#d4e7da}.date-tile{background:#f5f7f4;border-radius:11px;text-align:center;padding:6px 3px}.date-tile b{display:block;font-size:17px;line-height:1.1}.date-tile span{font-size:9px;text-transform:uppercase;color:#9aa49d}.exam-name{font-size:12px;font-weight:700;line-height:1.25}.exam-time{font-size:10px;color:#9aa49d;margin-top:3px}.check{height:23px;width:23px;border:1px solid #dce6de;border-radius:8px;display:grid;place-items:center;color:white;font-size:13px}.exam-row.completed .check{background:#83ae91;border-color:#83ae91}.exam-row.completed .exam-name{text-decoration:line-through;color:#9aa79e}
+.detail{padding:19px 20px;background:#fffafb;border-color:#f1e7e9}.detail .small-cap{color:#b88996}.detail h3{font-size:17px;line-height:1.25;margin:8px 0 7px}.detail p{margin:0;color:#8e9290;font-size:12px}.detail-date{display:inline-flex;margin-top:13px;padding:7px 11px;background:var(--pink);border-radius:999px;color:#a77987;font-size:11px;font-weight:700}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}.extra-card{padding:17px 19px}.extra-card h3{margin:0 0 10px;font-size:14px}.extra-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #f0f2ef;font-size:11px;color:#829087}.extra-line b{color:#58685e;text-align:right}
+.whisper{margin:21px auto 0;max-width:760px;text-align:center;padding:13px 18px;border-radius:16px;background:#ffffff9c;border:1px solid #edf0ec;color:#9aa39c;font-size:11px;letter-spacing:.015em}.whisper span{color:#b28a96}.whisper .heart{color:#d39aa8;font-size:13px}
+footer{text-align:center;color:#a4ada6;font-size:10px;margin-top:25px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-note{justify-self:start;max-width:none}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.list-panel{grid-column:span 2}}
+@media(max-width:560px){.wrap{padding:18px 13px 34px}.tag{font-size:10px}.hero{padding:34px 0 22px}.hero h1{font-size:43px}.stats{gap:7px}.stat{padding:12px 10px}.stat-value{font-size:21px}.stat-label{font-size:9px}.layout{gap:13px}.calendar-panel{padding:14px 11px}.panel-head h2{font-size:16px}.month-name{min-width:105px;font-size:12px}.weekdays,.days{gap:3px}.day{min-height:58px;padding:6px 4px;border-radius:10px}.day-label{font-size:8px}.side{grid-template-columns:1fr}.list-panel{grid-column:auto}.extra{grid-template-columns:1fr}.exam-row{grid-template-columns:44px 1fr auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="brand-icon">✿</div><span>личный календарь · ВГМУ</span></div>
+  <div class="tag">Стоматологический факультет · группа 8</div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">январь · экзаменационная сессия 2027</div><h1>Привет, <span>Ангелина!</span></h1><p>Твоя сессия — по дням, спокойно и красиво. Один экзамен за раз ♡</p></div>
+  <div class="hero-note"><b>маленькое напоминание</b>Не обязательно думать обо всей сессии сразу. Сегодня достаточно сделать свой следующий шаг.</div>
+</section>
+<section class="stats">
+  <div class="stat"><div class="stat-label">До ближайшего экзамена</div><div class="stat-value" id="until">—</div><div class="stat-sub" id="untilSub">считаем дни</div></div>
+  <div class="stat"><div class="stat-label">Экзаменов впереди</div><div class="stat-value" id="remaining">5</div><div class="stat-sub">из 5 в расписании</div></div>
+  <div class="stat"><div class="stat-label">Уже сдано</div><div class="stat-value" id="passed">0 / 5</div><div class="stat-sub">ты постепенно приближаешься к финишу</div></div>
+</section>
+<main class="layout">
+  <section class="panel calendar-panel">
+    <div class="panel-head"><h2>Календарь сессии</h2><div class="month-controls"><button class="icon-btn" id="prev" aria-label="Предыдущий месяц">‹</button><div class="month-name" id="monthName">Январь 2027</div><button class="icon-btn" id="next" aria-label="Следующий месяц">›</button></div></div>
+    <div class="weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+    <div class="days" id="days"></div>
+    <div class="legend"><span><i></i> день экзамена</span><span><i class="rose-dot"></i> сегодня</span><span>Нажми на дату, чтобы увидеть детали</span></div>
+  </section>
+  <aside class="side">
+    <section class="panel next-card" id="nextCard">
+      <div class="small-cap">следующий экзамен</div><h3 id="nextTitle">Патологическая анатомия</h3><div class="next-meta" id="nextMeta">5 января · 09:00</div>
+      <div class="countdown"><div class="timebox"><b id="cdDays">—</b><span>дней</span></div><div class="timebox"><b id="cdHours">—</b><span>часов</span></div><div class="timebox"><b id="cdMins">—</b><span>минут</span></div></div>
+      <button class="done-btn" id="toggleDone">Отметить как сданный ✓</button>
+    </section>
+    <section class="panel list-panel">
+      <div class="panel-head"><h2>Мои экзамены</h2><span class="small-cap">5 предметов</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div><div class="progress-caption"><span>Прогресс сессии</span><span id="progressText">0%</span></div>
+      <div class="exam-list" id="examList"></div>
+    </section>
+    <section class="panel detail" id="detail">
+      <div class="small-cap">выбранная дата</div><h3 id="detailTitle">Выбери день в календаре</h3><p id="detailText">Нажми на отмеченную дату, чтобы посмотреть информацию об экзамене.</p><div class="detail-date" id="detailDate">Январь 2027</div>
+    </section>
+  </aside>
+</main>
+<section class="extra">
+  <div class="panel extra-card"><h3>Важные даты</h3><div class="extra-line"><span>Экзаменационная сессия</span><b>4–23 января</b></div><div class="extra-line"><span>Каникулы</span><b>25 января – 7 февраля</b></div><div class="extra-line"><span>Весенний семестр</span><b>с 8 февраля</b></div></div>
+  <div class="panel extra-card"><h3>Пересдачи</h3><div class="extra-line"><span>Первая пересдача</span><b>27 января · 09:00</b></div><div class="extra-line"><span>Вторая пересдача</span><b>1 февраля · 09:00</b></div><div class="extra-line"><span>Место учёбы</span><b>ВГМУ · стоматология</b></div></div>
+</section>
+<div class="whisper">И ещё кое-что, на всякий случай: <span>«Я в тебя верю, у тебя всё получится, ведь ты самая пи***тая!»</span> <span class="heart">♥</span></div>
+<footer>Сделано с заботой для Ангелины · зимняя сессия 2027</footer>
+</div>
+<script>
+const exams=[
+ {date:"2027-01-05",name:"Внутренние болезни",short:"Внутренние болезни"},
+ {date:"2027-01-09",name:"Патологическая физиология",short:"Патофизиология"},
+ {date:"2027-01-13",name:"Профилактика стоматологических заболеваний",short:"Профилактика"},
+ {date:"2027-01-18",name:"Фармакология",short:"Фармакология"},
+ {date:"2027-01-22",name:"Патологическая анатомия",short:"Патанатомия"}
+];
+const months=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const weekdays=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+const storageKey="angelina-dental-exams-2027";
+let completed=JSON.parse(localStorage.getItem(storageKey)||"[]");
+let view=new Date(2027,0,1), selected="2027-01-05", activeDate=selected;
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+const getExam=date=>exams.find(e=>e.date===date);
+const pretty=date=>{const d=new Date(date+"T12:00:00");return d.getDate()+" "+months[d.getMonth()].toLowerCase()};
+function renderCalendar(){
+ document.getElementById("monthName").textContent=months[view.getMonth()]+" "+view.getFullYear();
+ const first=new Date(view.getFullYear(),view.getMonth(),1), start=(first.getDay()+6)%7, count=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+ const prevCount=new Date(view.getFullYear(),view.getMonth(),0).getDate(),days=document.getElementById("days");days.innerHTML="";
+ for(let i=0;i<42;i++){
+  let day,monthOffset=0;if(i<start){day=prevCount-start+i+1;monthOffset=-1}else if(i>=start+count){day=i-start-count+1;monthOffset=1}else day=i-start+1;
+  const d=new Date(view.getFullYear(),view.getMonth()+monthOffset,day),key=iso(d),exam=getExam(key),btn=document.createElement("button");
+  btn.className="day"+(monthOffset?" muted":"")+(exam?" exam":"")+(completed.includes(key)?" done":"")+(key===activeDate?" selected":"")+(key===iso(today)?" today":"");
+  btn.innerHTML='<span class="num">'+day+'</span>'+(exam?'<i class="dot"></i><span class="day-label">'+(completed.includes(key)?"Сдано":exam.short)+'</span>':"");
+  btn.addEventListener("click",()=>{activeDate=key;renderCalendar();showDetail(key);if(exam)selectExam(key)});days.appendChild(btn);
+ }
+}
+function showDetail(key){const e=getExam(key),d=new Date(key+"T12:00:00");document.getElementById("detailTitle").textContent=e?e.name:"На этот день экзаменов нет";document.getElementById("detailText").textContent=e?(completed.includes(key)?"Этот экзамен отмечен как сданный. Отличная работа!":"Экзамен для 8-й группы. Начало в 09:00."):"Можно выдохнуть или посвятить день подготовке.";document.getElementById("detailDate").textContent=weekdays[d.getDay()]+", "+d.getDate()+" "+months[d.getMonth()].toLowerCase()+" "+d.getFullYear();}
+function selectExam(key){selected=key;const e=getExam(key);if(!e)return;document.getElementById("nextTitle").textContent=e.name;document.getElementById("nextMeta").textContent=pretty(key)+" · 09:00";updateCountdown();document.getElementById("toggleDone").textContent=completed.includes(key)?"Вернуть в список активных":"Отметить как сданный ✓";document.getElementById("toggleDone").classList.toggle("is-done",completed.includes(key));document.querySelectorAll(".exam-row").forEach(row=>row.classList.toggle("active",row.dataset.date===key));}
+function renderList(){const list=document.getElementById("examList");list.innerHTML="";exams.forEach(e=>{const row=document.createElement("div");row.className="exam-row"+(completed.includes(e.date)?" completed":"")+(e.date===selected?" active":"");row.dataset.date=e.date;row.innerHTML='<div class="date-tile"><b>'+Number(e.date.slice(-2))+'</b><span>янв</span></div><div><div class="exam-name">'+e.name+'</div><div class="exam-time">09:00 · экзамен</div></div><div class="check">'+(completed.includes(e.date)?"✓":"")+'</div>';row.addEventListener("click",()=>{activeDate=e.date;renderCalendar();showDetail(e.date);selectExam(e.date)});list.appendChild(row)});const n=completed.length;document.getElementById("progress").style.width=(n/5*100)+"%";document.getElementById("progressText").textContent=Math.round(n/5*100)+"%";document.getElementById("passed").textContent=n+" / 5";document.getElementById("remaining").textContent=5-n;}
+function updateCountdown(){const now=new Date(),target=new Date(selected+"T09:00:00");let diff=Math.max(0,target-now);const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000);document.getElementById("cdDays").textContent=d;document.getElementById("cdHours").textContent=h;document.getElementById("cdMins").textContent=m;document.getElementById("until").textContent=d===0?(h===0?"сейчас":h+" ч"):(d+" дн.");document.getElementById("untilSub").textContent=d===0?"экзамен уже близко":("до "+pretty(selected));}
+function updateNext(){const now=new Date();const next=exams.find(e=>!completed.includes(e.date)&&new Date(e.date+"T09:00:00")>=now)||exams.find(e=>!completed.includes(e.date));if(next){selected=next.date;activeDate=next.date;selectExam(next.date);showDetail(next.date)}else{document.getElementById("nextTitle").textContent="Все экзамены сданы!";document.getElementById("nextMeta").textContent="Сессия позади — ты умница ♡";document.getElementById("toggleDone").style.display="none";document.getElementById("until").textContent="Ура!";document.getElementById("untilSub").textContent="экзамены позади";}}
+document.getElementById("prev").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCalendar()};
+document.getElementById("next").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCalendar()};
+document.getElementById("toggleDone").onclick=()=>{if(completed.includes(selected))completed=completed.filter(x=>x!==selected);else completed.push(selected);localStorage.setItem(storageKey,JSON.stringify(completed));renderList();renderCalendar();showDetail(selected);updateNext()};
+renderCalendar();renderList();updateNext();updateCountdown();setInterval(updateCountdown,30000);
+</script>
+</body></html>
